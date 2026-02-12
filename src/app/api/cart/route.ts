@@ -1,0 +1,21 @@
+import { error } from "console";
+import { getToken } from "next-auth/jwt";
+import { headers } from "next/headers";
+import { NextRequest, NextResponse } from "next/server";
+
+export async function GET(req: NextRequest) {
+    const token = await getToken({ req })
+    if (!token) {
+        return NextResponse.json({ error: "unAthorized", satus: 401 })
+
+    }
+    const requ = await fetch(`${process.env.API}/cart`, {
+        headers: {
+            token: token.token,
+            'content-type': 'application/json'
+        }
+    })
+    const payload = await requ.json()
+    return NextResponse.json(payload)
+
+}

@@ -1,7 +1,11 @@
 import type { Metadata } from "next";
 import { Geist, Geist_Mono } from "next/font/google";
 import "./globals.css";
-
+import Navbar from "./_componet/navbar/page";
+import Footer from "./_componet/footer/page";
+import toast, { Toaster } from 'react-hot-toast';
+import NextAuthProvider from "./provider/nextauthprovider";
+import Providers from "./provider/react-query-provider";
 const geistSans = Geist({
   variable: "--font-geist-sans",
   subsets: ["latin"],
@@ -27,7 +31,17 @@ export default function RootLayout({
       <body
         className={`${geistSans.variable} ${geistMono.variable} antialiased`}
       >
-        {children}
+        <Providers>
+          <NextAuthProvider>
+            <Toaster />
+            <Navbar />
+            <div className="container mt-7 mx-auto max-w-7xl">
+              {children}
+
+            </div>
+            <Footer />
+          </NextAuthProvider>
+        </Providers>
       </body>
     </html>
   );
